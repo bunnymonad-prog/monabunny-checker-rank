@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MonaBunny Hop Levels | Gamified Monad Checker</title>
+    <style>
+        /* CSS for Monad Vibe & Gamification */
+        body {
+            background-color: #1a033c; /* Fond violet foncé */
+            color: #d1c4e9;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .container {
+            background-color: #2c0b58;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 0 40px rgba(132, 50, 200, 0.9); /* Ombre plus intense */
+            max-width: 600px;
+            width: 90%;
+            border: 2px solid #8c52ff; /* Bordure pour le "Vibe" */
+        }
+
+        h1 {
+            color: #8c52ff; /* Violet vif */
+            font-size: 2.2em;
+            margin-bottom: 5px;
+            text-shadow: 0 0 5px #8c52ff;
+        }
+
+        h2 {
+            color: #4dd0e1; /* Cyan néon */
+            font-size: 1.1em;
+            margin-bottom: 25px;
+        }
+
+        .bunny-art {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            line-height: 0.7;
+            color: #a87ed1;
+        }
+
+        input[type="text"] {
+            width: 90%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #4dd0e1; /* Cyan */
+            background-color: #1a033c;
+            color: #fff;
+            border-radius: 8px;
+            font-size: 1em;
+            text-align: center;
+        }
+
+        button {
+            background-color: #4dd0e1; /* Cyan néon */
+            color: #1a033c;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #26c6da;
+            box-shadow: 0 0 15px #4dd0e1;
+        }
+
+        #result {
+            margin-top: 30px;
+            font-size: 1.2em;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: rgba(77, 208, 225, 0.1);
+            border-left: 5px solid #8c52ff;
+            text-align: left;
+        }
+
+        #nftReward {
+            margin-top: 20px;
+            padding: 15px;
+            border: 2px dashed gold;
+            background-color: rgba(255, 215, 0, 0.1);
+            color: gold;
+            display: none; /* Caché par défaut */
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .badge-bronze { color: #CD7F32; }
+        .badge-silver { color: silver; }
+        .badge-gold { color: gold; }
+        .badge-diamond { color: #B9F2FF; }
+        .badge-chocolate { color: #795548; }
+        .badge-master { color: #FF00FF; text-shadow: 0 0 8px #FF00FF; }
+
+        .disclaimer {
+            margin-top: 20px;
+            font-size: 0.75em;
+            color: #9c9c9c;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="bunny-art">🐰</div>
+        <h1>MonaBunny Hop Levels</h1>
+        <h2>Entrez votre adresse pour vérifier votre rang de *Pioneer* Monad.</h2>
+
+        <input type="text" id="walletAddress" placeholder="Votre Adresse de Portefeuille Monad..." maxlength="60">
+        
+        <button onclick="checkActivity()">
+            Vérifier les Niveaux (Get Your Bunny Rank)
+        </button>
+
+        <div id="result">
+            Statut : En attente de votre adresse...
+        </div>
+
+        <div id="nftReward">
+            
+        </div>
+    </div>
+
+    <div class="disclaimer">
+        Ceci est un outil non officiel de la communauté (Vibecoding). Les données sont simulées et l'image NFT est virtuelle. 
+        <br>
+        Monad. Fastest. Loneliest. Reward.
+    </div>
+
+    <script>
+        // JS pour la logique de Gamification
+        function checkActivity() {
+            const address = document.getElementById('walletAddress').value.trim();
+            const resultDiv = document.getElementById('result');
+            const rewardDiv = document.getElementById('nftReward');
+            rewardDiv.style.display = 'none'; 
+            rewardDiv.innerHTML = ''; // Réinitialiser le contenu
+
+            if (address.length < 20) {
+                resultDiv.innerHTML = "❌ Veuillez entrer une adresse valide.";
+                resultDiv.style.backgroundColor = 'rgba(255, 0, 0, 0.1)';
+                return;
+            }
+
+            // --- LOGIQUE DE SIMULATION ---
+            let hash = 0;
+            for (let i = 0; i < address.length; i++) {
+                hash = address.charCodeAt(i) + ((hash << 5) - hash);
+            }
+            const maxHops = 150; 
+            // La simulation est basée sur un hash stable de l'adresse pour un résultat stable
+            const transactionCount = Math.abs(hash) % (maxHops) + 1; 
+
+            // Définition des Tiers
+            let tier = "";
+            let tierClass = "";
+            let isRewarded = false;
+
+            if (transactionCount >= 111) {
+                tier = "MASTER BUNNY (🏆)";
+                tierClass = "badge-master";
+                isRewarded = true;
+            } else if (transactionCount >= 91) {
+                tier = "Chocolate Bunny 🍫";
+                tierClass = "badge-chocolate";
+                isRewarded = true;
+            } else if (transactionCount >= 61) {
+                tier = "Diamond Bunny 💎";
+                tierClass = "badge-diamond";
+                isRewarded = true;
+            } else if (transactionCount >= 36) {
+                tier = "Gold Bunny 🥇";
+                tierClass = "badge-gold";
+                isRewarded = true;
+            } else if (transactionCount >= 16) {
+                tier = "Silver Bunny 🥈";
+                tierClass = "badge-silver";
+                isRewarded = true;
+            } else if (transactionCount >= 6) {
+                tier = "Bronze Bunny 🥉";
+                tierClass = "badge-bronze";
+                isRewarded = true;
+            } else {
+                tier = "New Hop (🐣)";
+                tierClass = "";
+                isRewarded = false;
+            }
+
+            // --- AFFICHAGE PRINCIPAL ---
+            resultDiv.innerHTML = `
+                <p><strong>Adresse :</strong> ${address.substring(0, 8)}...${address.slice(-6)}</p>
+                <p><strong>Total Hops (TX) Simulé :</strong> ${transactionCount}</p>
+                <p><strong>Votre Rang Actuel :</strong> <span class="${tierClass}">${tier}</span></p>
+                <p>MonaBunny est fier. Continuez de <span style="color:#4dd0e1;">Hoper</span> sur le Testnet !</p>
+            `;
+            resultDiv.style.backgroundColor = 'rgba(77, 208, 225, 0.15)';
+
+            // --- AFFICHAGE DE LA RÉCOMPENSE (NFT) ---
+            if (isRewarded) {
+                rewardDiv.innerHTML = `
+                    🚨 **RÉCOMPENSE DÉBLOQUÉE !** 🚨 Vous avez atteint le niveau ${tier}.
+                    Votre **NFT Pass pour le Badge ${tier}** est attribué !
+                `;
+                rewardDiv.style.display = 'block';
+                rewardDiv.className = 'nftReward ' + tierClass; // Pour utiliser les couleurs du badge dans la récompense
+            }
+        }
+    </script>
+</body>
+</html>
